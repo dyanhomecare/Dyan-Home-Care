@@ -1,0 +1,6 @@
+{
+  "name": "DM Clean Bogor — Bio Link & Booking Jasa Bersih-Bersih",
+  "description": "Bio link resmi untuk usaha jasa bersih-bersih rumah, cuci sofa, kasur, dan karpet panggilan di Bogor. Dilengkapi estimasi biaya cepat, booking langsung ke WhatsApp, template bio IG & FB, serta mode edit halaman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
