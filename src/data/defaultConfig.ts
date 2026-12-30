@@ -23,6 +23,9 @@ export const THEME_PRESETS: Array<{
   {id: 'forest', name: 'Hijau Daun', swatch: '#166534'},
 ];
 
+export const STAMP_CHECK_MESSAGE =
+  'Halo, saya mau cek sisa stempel member atas nama [Nama].';
+
 export const DEFAULT_CONFIG: BioLinkConfig = {
   brandName: 'Dyan Home Care',
   tagline: 'Jasa bersih-bersih dan setrika panggilan Cibinong Sekitarnya',
@@ -34,14 +37,21 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
   heroImageUrl: HERO_IMAGE,
   heroHeadline: 'Rumah bersih, cucian rapi dan wangi tanpa ribet.',
   heroSubheadline:
-    'Panggilan harian, akhir pekan, maupun langganan rutin untuk area Cibinong dan sekitarnya dengan tarif jelas sejak awal.',
+    'Tarif Rp35.000/jam (minimal order 2 jam / Rp70.000). Sudah termasuk cairan pembersih lengkap dan alat kecil.',
   promoEnabled: true,
-  promoTitle: 'Gratis konsultasi jadwal, pekerjaan & tarif lewat WhatsApp',
+  promoTitle: 'Minimal order 2 jam (Rp70.000) · Gratis konsultasi WA',
   promoDetail:
-    'Ceritakan kebutuhan bersih-bersih atau setrika Anda untuk cek slot jadwal, rincian pekerjaan, dan estimasi tarif sebelum kami berangkat.',
+    'Sudah termasuk cairan pembersih lengkap (lantai, kaca, toilet, karbol) dan alat kecil. Customer cukup menyiapkan sapu dan pel saja.',
   whatsappNumber: '6289614267233',
   whatsappGreeting:
     'Halo Dyan Home Care, saya mau tanya jadwal dan booking jasa bersih-bersih / setrika panggilan.',
+  bookingFormUrl: 'https://forms.gle/Ba6mbmr2XsBKkodw5',
+  memberEnabled: true,
+  memberTitle: 'Program Member (Kartu Stempel)',
+  memberDescription:
+    'Setiap order minimal 2 jam dapat 1 stempel. Kumpulkan 5 stempel untuk klaim GRATIS 1 JAM di orderan ke-6 (berlaku untuk minimal order 2 jam, jadi cukup bayar Rp35.000).',
+  memberTerms:
+    'Masa berlaku stempel 90 hari sejak order pertama, berlaku untuk 1 alamat rumah/kos.',
   instagramHandle: '@dyanhomecare.id',
   instagramUrl: 'https://www.instagram.com/dyanhomecare.id/',
   facebookLabel: 'Dian Mustofa',
@@ -72,10 +82,11 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
       name: 'Bersih-Bersih Reguler',
       category: 'bersih',
       description:
-        'Sapu, pel, lap debu furnitur, rapikan ruangan, bersihkan dapur ringan, dan kamar mandi sesuai kebutuhan rumah Anda.',
-      price: 30000,
-      unit: 'jam',
+        'Sudah termasuk cairan pembersih lengkap (lantai, kaca, toilet, karbol) serta alat kecil (lap microfiber, spons, sikat, wiper kaca). Customer cukup menyiapkan sapu dan pel saja.',
+      price: 35000,
+      unit: 'jam (min. 2 jam)',
       duration: '1 jam',
+      minQty: 2,
       image: HOME_DEEP_IMAGE,
       active: true,
       featured: true,
@@ -85,10 +96,11 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
       name: 'Jasa Setrika Panggilan',
       category: 'setrika',
       description:
-        'Setrika pakaian harian, seragam, hingga sprei langsung di rumah Anda. Hasil rapi, terlipat bersih, dan siap masuk lemari.',
-      price: 30000,
-      unit: 'jam',
+        'Setrika pakaian harian, seragam, hingga sprei langsung di rumah Anda. Minimal order 2 jam (Rp70.000). Hasil rapi, terlipat bersih, dan siap masuk lemari.',
+      price: 35000,
+      unit: 'jam (min. 2 jam)',
       duration: '1 jam',
+      minQty: 2,
       image: IRONING_IMAGE,
       active: true,
       featured: true,
@@ -100,7 +112,7 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
       description:
         'Cocok untuk bersih-bersih rumah, setrika pakaian, atau gabungan keduanya dalam satu kali kunjungan yang lebih hemat.',
       price: 80000,
-      unit: 'paket (hemat Rp10.000)',
+      unit: 'paket',
       duration: '3 jam',
       image: COMBO_IMAGE,
       active: true,
@@ -113,7 +125,7 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
       description:
         'Durasi lebih lega untuk rumah yang butuh pengerjaan menyeluruh, tumpukan setrika banyak, atau kombinasi keduanya sesuai prioritas.',
       price: 105000,
-      unit: 'paket (hemat Rp15.000)',
+      unit: 'paket',
       duration: '4 jam',
       active: true,
     },
@@ -122,7 +134,7 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
     {
       id: 'gal-rumah',
       title: 'General Cleaning Rumah',
-      caption: 'Area dapur, meja makan, dan lantai dibersihkan teliti hingga kembali segar.',
+      caption: 'Area dapur, meja makan, dan lantai dibersihkan teliti dengan cairan pembersih lengkap.',
       image: HOME_DEEP_IMAGE,
     },
     {
@@ -141,27 +153,27 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
   faqs: [
     {
       id: 'faq-durasi',
-      question: 'Bagaimana pilihan durasi pemesanan?',
+      question: 'Berapa tarif dan minimal order layanan?',
       answer:
-        'Untuk Bersih-Bersih Reguler dan Jasa Setrika Panggilan bisa dipesan mulai dari 1 jam (Rp30.000). Jika butuh waktu lebih panjang, Anda bisa pilih Paket Hemat 3 jam atau Paket Hemat 4 jam agar lebih hemat.',
+        'Tarif utama Rp35.000/jam dengan minimal order 2 jam (Rp70.000). Setiap order minimal 2 jam juga otomatis mendapat 1 stempel member.',
+    },
+    {
+      id: 'faq-alat',
+      question: 'Apa saja yang perlu disiapkan di rumah?',
+      answer:
+        'Sudah termasuk cairan pembersih lengkap (lantai, kaca, toilet, karbol) serta alat kecil (lap microfiber, spons, sikat, wiper kaca). Customer cukup menyiapkan sapu dan pel saja (serta setrika untuk layanan setrika).',
+    },
+    {
+      id: 'faq-stempel',
+      question: 'Bagaimana cara kerja Kartu Stempel Member?',
+      answer:
+        'Setiap order minimal 2 jam dapat 1 stempel. Kumpulkan 5 stempel untuk klaim GRATIS 1 JAM di orderan ke-6 (berlaku untuk minimal order 2 jam, jadi cukup bayar Rp35.000). Masa berlaku stempel 90 hari sejak order pertama dan berlaku untuk 1 alamat rumah/kos.',
     },
     {
       id: 'faq-transport',
       question: 'Bagaimana perhitungan ongkos transport?',
       answer:
         'Ongkos transport dihitung Rp1.000/km dari titik awal Cibinong dengan maksimal Rp25.000. Jarak dan total akhir akan kami informasikan secara transparan lewat WhatsApp sebelum kami berangkat ke lokasi Anda.',
-    },
-    {
-      id: 'faq-alat',
-      question: 'Apa saja yang perlu disiapkan di rumah?',
-      answer:
-        'Cukup siapkan akses listrik, air, serta peralatan dasar rumah seperti sapu, pel, ember, atau setrika yang biasa dipakai di rumah. Jika ada kebutuhan cairan atau perlengkapan tertentu, bisa didiskusikan saat chat WA.',
-    },
-    {
-      id: 'faq-campur',
-      question: 'Boleh tidak kalau Paket 4 Jam dibagi untuk bersih-bersih dan setrika?',
-      answer:
-        'Boleh sekali. Pada Paket Hemat 3 Jam maupun Paket Hemat 4 Jam, Anda bebas menentukan porsi waktu dan prioritas pekerjaan sesuai kondisi rumah hari itu.',
     },
     {
       id: 'faq-bayar',
@@ -175,18 +187,18 @@ export const DEFAULT_CONFIG: BioLinkConfig = {
 export const STANDARDS = [
   {
     number: '01',
-    title: 'Tarif jelas sejak awal',
-    detail: 'Rincian layanan, durasi, dan ongkos transport Rp1.000/km (maks. Rp25.000) disepakati dulu via WhatsApp.',
+    title: 'Alat kecil & cairan lengkap',
+    detail: 'Cairan lantai, kaca, toilet, karbol, lap microfiber, spons, sikat, dan wiper kaca sudah kami bawa.',
   },
   {
     number: '02',
-    title: 'Pengerjaan teliti & rapi',
-    detail: 'Fokus pada detail kebersihan ruangan dan kerapian lipatan setrika sesuai prioritas Anda.',
+    title: 'Tarif jelas sejak awal',
+    detail: 'Rp35.000/jam (min. order 2 jam / Rp70.000) dengan ongkos transport Rp1.000/km, maks. Rp25.000.',
   },
   {
     number: '03',
-    title: 'Jadwal fleksibel',
-    detail: 'Melayani harian, akhir pekan, hingga langganan rutin pukul 08.00–22.00 WIB.',
+    title: 'Bonus Kartu Stempel Member',
+    detail: 'Kumpulkan 5 stempel untuk klaim gratis 1 jam pada orderan ke-6 (berlaku 90 hari, 1 alamat).',
   },
   {
     number: '04',
@@ -198,17 +210,17 @@ export const STANDARDS = [
 export const ORDER_STEPS = [
   {
     number: '01',
-    title: 'Pilih layanan atau paket',
-    detail: 'Tentukan jasa per jam atau paket hemat lewat daftar harga dan estimator cepat.',
+    title: 'Isi booking atau chat admin',
+    detail: 'Klik Booking Order / Langganan, atau hitung estimasi dulu sebelum chat WA.',
   },
   {
     number: '02',
-    title: 'Konfirmasi jadwal via WA',
-    detail: 'Ceritakan detail pekerjaan, patokan alamat, dan cek ongkos transport dari Cibinong.',
+    title: 'Konfirmasi jadwal & transport',
+    detail: 'Cek slot waktu, detail pekerjaan, serta ongkos transport Rp1.000/km dari Cibinong.',
   },
   {
     number: '03',
-    title: 'Datang & kerjakan rapi',
-    detail: 'Pengerjaan dilakukan sesuai jadwal dan pembayaran dilakukan setelah selesai.',
+    title: 'Pengerjaan rapi + dapat stempel',
+    detail: 'Bayar setelah selesai dan dapatkan 1 stempel member untuk setiap order minimal 2 jam.',
   },
 ];

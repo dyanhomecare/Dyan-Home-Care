@@ -1,7 +1,7 @@
 import type {BioLinkConfig} from '../types/biolink';
 import {DEFAULT_CONFIG} from '../data/defaultConfig';
 
-export const STORAGE_KEY = 'dmclean_biolink_config_v12';
+export const STORAGE_KEY = 'dmclean_biolink_config_v15';
 
 export function formatRupiah(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;

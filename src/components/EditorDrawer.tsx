@@ -269,6 +269,43 @@ export function EditorDrawer({
                 )}
               </div>
 
+              <div className="pt-3 border-t hairline space-y-3">
+                <label className="flex items-center justify-between gap-3 cursor-pointer">
+                  <span className="text-sm font-medium">Tampilkan Program Member</span>
+                  <input
+                    type="checkbox"
+                    checked={config.memberEnabled}
+                    onChange={(e) => update('memberEnabled', e.target.checked)}
+                    className="w-4 h-4 accent-[var(--accent)]"
+                  />
+                </label>
+                {config.memberEnabled && (
+                  <>
+                    <input
+                      type="text"
+                      value={config.memberTitle}
+                      onChange={(e) => update('memberTitle', e.target.value)}
+                      placeholder="Judul program member"
+                      className="w-full h-10 px-3 rounded-xl border hairline bg-[var(--canvas)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                    />
+                    <textarea
+                      rows={3}
+                      value={config.memberDescription}
+                      onChange={(e) => update('memberDescription', e.target.value)}
+                      placeholder="Penjelasan kartu stempel"
+                      className="w-full px-3 py-2 rounded-xl border hairline bg-[var(--canvas)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
+                    />
+                    <textarea
+                      rows={2}
+                      value={config.memberTerms}
+                      onChange={(e) => update('memberTerms', e.target.value)}
+                      placeholder="Syarat & ketentuan"
+                      className="w-full px-3 py-2 rounded-xl border hairline bg-[var(--canvas)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
+                    />
+                  </>
+                )}
+              </div>
+
               <div className="pt-3 border-t hairline">
                 <label className="block">
                   <span className="text-xs font-medium text-[var(--ink-muted)]">
@@ -318,6 +355,22 @@ export function EditorDrawer({
                   onChange={(e) => update('whatsappGreeting', e.target.value)}
                   className="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border hairline bg-[var(--canvas)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
                 />
+              </label>
+
+              <label className="block">
+                <span className="text-xs font-medium text-[var(--ink-muted)]">
+                  Link Google Form (Booking Order / Langganan)
+                </span>
+                <input
+                  type="url"
+                  value={config.bookingFormUrl}
+                  onChange={(e) => update('bookingFormUrl', e.target.value)}
+                  placeholder="https://forms.gle/..."
+                  className="mt-1.5 w-full h-11 px-3.5 rounded-xl border hairline bg-[var(--canvas)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+                />
+                <span className="block text-[11px] text-[var(--ink-subtle)] mt-1">
+                  Tempel tautan Google Form yang terhubung ke Google Sheets Anda.
+                </span>
               </label>
 
               <div className="pt-3 border-t hairline space-y-3">

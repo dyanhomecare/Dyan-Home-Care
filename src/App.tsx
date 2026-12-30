@@ -2,6 +2,7 @@ import {useEffect, useMemo, useState} from 'react';
 import {
   ArrowUpRight,
   Calculator,
+  CalendarCheck,
   Check,
   ChevronDown,
   ChevronRight,
@@ -10,12 +11,14 @@ import {
   MapPin,
   Share2,
   SlidersHorizontal,
+  Stamp,
   X,
 } from 'lucide-react';
 import {
   CATEGORY_LABELS,
   DEFAULT_CONFIG,
   ORDER_STEPS,
+  STAMP_CHECK_MESSAGE,
   STANDARDS,
 } from './data/defaultConfig';
 import type {BioLinkConfig, GalleryItem, ServiceCategory} from './types/biolink';
@@ -102,6 +105,13 @@ export default function App() {
     () => buildWhatsAppUrl(config.whatsappNumber, config.whatsappGreeting),
     [config.whatsappNumber, config.whatsappGreeting]
   );
+
+  const stampWaUrl = useMemo(
+    () => buildWhatsAppUrl(config.whatsappNumber, STAMP_CHECK_MESSAGE),
+    [config.whatsappNumber]
+  );
+
+  const hasBookingForm = Boolean(config.bookingFormUrl && config.bookingFormUrl.trim());
 
   const activeServices = useMemo(
     () => config.services.filter((service) => service.active),
@@ -249,16 +259,49 @@ export default function App() {
                 </div>
               )}
 
-              {/* Primary CTA */}
-              <a
-                href={directWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 w-full h-12 px-5 rounded-xl bg-[var(--wa)] hover:bg-[var(--wa-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap active:scale-[0.99]"
-              >
-                <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
-                <span>Booking via WhatsApp</span>
-              </a>
+              {/* 3 Primary Action Buttons */}
+              <div className="mt-5 space-y-2.5">
+                {hasBookingForm ? (
+                  <a
+                    href={sanitizeExternalUrl(config.bookingFormUrl)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full h-12 px-5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap active:scale-[0.99]"
+                  >
+                    <CalendarCheck className="w-[18px] h-[18px] shrink-0" />
+                    <span>Booking Order / Langganan</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openBookingWithService()}
+                    className="w-full h-12 px-5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap active:scale-[0.99] cursor-pointer"
+                  >
+                    <CalendarCheck className="w-[18px] h-[18px] shrink-0" />
+                    <span>Booking Order / Langganan</span>
+                  </button>
+                )}
+
+                <a
+                  href={stampWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-11 px-5 rounded-xl border hairline-strong bg-[var(--surface)] hover:bg-[var(--surface-muted)] text-[var(--ink)] text-sm font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap active:scale-[0.99]"
+                >
+                  <Stamp className="w-[17px] h-[17px] text-[var(--accent)] shrink-0" />
+                  <span>Cek Jumlah Stempel</span>
+                </a>
+
+                <a
+                  href={directWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-11 px-5 rounded-xl bg-[var(--wa)] hover:bg-[var(--wa-hover)] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors whitespace-nowrap active:scale-[0.99]"
+                >
+                  <WhatsAppIcon className="w-[17px] h-[17px] shrink-0" />
+                  <span>Chat Langsung Admin</span>
+                </a>
+              </div>
 
               {/* Bio Link Stack */}
               <div className="mt-4 divide-y hairline border-t border-b hairline">
@@ -588,6 +631,72 @@ export default function App() {
                 </div>
               )}
             </section>
+
+            {/* Member Stamp Card Program */}
+            {config.memberEnabled && (
+              <section
+                id="member"
+                className="scroll-mt-24 rounded-3xl bg-[var(--surface)] border hairline p-6 sm:p-7"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                  <div className="max-w-xl">
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)]">
+                      {config.memberTitle}
+                    </h2>
+                    <p className="text-sm text-[var(--ink-muted)] mt-2 leading-relaxed">
+                      {config.memberDescription}
+                    </p>
+                  </div>
+                  <div className="text-xs font-medium text-[var(--accent-ink)] whitespace-nowrap shrink-0">
+                    Order ke-6 gratis 1 jam
+                  </div>
+                </div>
+
+                {/* Clean 6-Slot Stamp Grid */}
+                <div
+                  className="mt-5 grid grid-cols-3 sm:grid-cols-6 gap-2.5"
+                  aria-label="Ilustrasi kartu 5 stempel dan bonus order ke-6"
+                >
+                  {[1, 2, 3, 4, 5].map((num) => (
+                    <div
+                      key={num}
+                      className="rounded-xl border hairline bg-[var(--canvas)] py-3 px-2 flex flex-col items-center justify-center text-center"
+                    >
+                      <span className="text-sm font-bold text-[var(--ink)] tabular-nums">
+                        0{num}
+                      </span>
+                      <span className="text-[11px] text-[var(--ink-subtle)] mt-0.5">
+                        Stempel
+                      </span>
+                    </div>
+                  ))}
+                  <div className="rounded-xl bg-[var(--accent-soft)] py-3 px-2 flex flex-col items-center justify-center text-center">
+                    <span className="text-sm font-bold text-[var(--accent-ink)] tabular-nums">
+                      06
+                    </span>
+                    <span className="text-[11px] font-medium text-[var(--accent-ink)] mt-0.5 whitespace-nowrap">
+                      Gratis 1 jam
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <p className="text-xs text-[var(--ink-subtle)] leading-relaxed max-w-md">
+                    <strong className="font-semibold text-[var(--ink-muted)]">Syarat:</strong>{' '}
+                    {config.memberTerms}
+                  </p>
+                  <a
+                    href={stampWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-10 px-4 rounded-xl border hairline-strong bg-[var(--surface)] hover:bg-[var(--surface-muted)] text-[var(--ink)] text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Stamp className="w-4 h-4 text-[var(--accent)] shrink-0" />
+                    <span>Cek Jumlah Stempel</span>
+                  </a>
+                </div>
+              </section>
+            )}
 
             {/* How to Order & Service Standards */}
             <section id="cara-pesan" className="scroll-mt-24 pt-2">

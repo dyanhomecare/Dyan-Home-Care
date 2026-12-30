@@ -44,6 +44,11 @@ export interface BioLinkConfig {
   promoDetail: string;
   whatsappNumber: string;
   whatsappGreeting: string;
+  bookingFormUrl: string;
+  memberEnabled: boolean;
+  memberTitle: string;
+  memberDescription: string;
+  memberTerms: string;
   instagramHandle: string;
   instagramUrl: string;
   facebookLabel: string;
